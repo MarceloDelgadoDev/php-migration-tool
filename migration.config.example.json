@@ -1,0 +1,60 @@
+{
+  "_instructions": "Copie este arquivo para migration.config.json e preencha os campos marcados com [PREENCHER]. O arquivo migration.config.json está no .gitignore — não versione dados de clientes.",
+
+  "project": {
+    "_comment": "Identificação do projeto. Usado nos relatórios e no título das issues/PRs.",
+    "name": "[PREENCHER] Ex: Sistema de Vendas — Cliente X",
+    "source_path": "[PREENCHER] Ex: /home/usuario/projetos/cliente-x/legacy",
+    "php_version_from": "[PREENCHER]",
+    "_php_version_from_opcoes": ["5.6", "7.0", "7.2", "7.4"],
+    "php_version_to": "[PREENCHER]",
+    "_php_version_to_opcoes": ["8.0", "8.1", "8.2", "8.3", "8.4"]
+  },
+
+  "audit": {
+    "_comment": "Configurações da Fase 1 — Auditoria.",
+    "ignore_paths": [
+      "vendor/",
+      "node_modules/",
+      "backup/",
+      "tests/",
+      ".git/"
+    ],
+    "_ignore_paths_comment": "Pastas ignoradas na auditoria. Adicione pastas irrelevantes para reduzir ruído.",
+    "report_output": "./reports/audit-report.md",
+    "max_file_lines_threshold": 500,
+    "_max_file_lines_threshold_comment": "Arquivos acima deste limite são sinalizados como candidatos a refatoração."
+  },
+
+  "spec": {
+    "_comment": "Configurações da Fase 2 — Spec-Driven Development.",
+    "output_dir": "./specs/",
+    "template": "./templates/module.spec.md"
+  },
+
+  "github": {
+    "_comment": "Configurações de integração com GitHub. Defina create_issues como false se não usar GitHub.",
+    "repo": "[PREENCHER] Ex: minha-org/cliente-x-migration",
+    "create_issues": true,
+    "_create_issues_comment": "true: abre issues/PRs automaticamente via MCP GitHub. false: apenas gera arquivos locais.",
+    "base_branch": "main"
+  },
+
+  "tools": {
+    "_comment": "Ative apenas as ferramentas instaladas no projeto. Ferramentas desativadas são ignoradas sem erro.",
+    "rector": true,
+    "phpstan": true,
+    "php_cs_fixer": true,
+    "phpunit": true,
+    "php_compatinfo": false,
+    "_php_compatinfo_comment": "Requer instalação global: composer global require bartlett/php-compat-info"
+  },
+
+  "_pares_de_versao_suportados": {
+    "_comment": "Combinações disponíveis em rules/. Verifique se o par do seu projeto existe antes de iniciar.",
+    "de_56":  ["8.0", "8.1", "8.2", "8.3", "8.4"],
+    "de_70":  ["8.0", "8.1", "8.2", "8.3", "8.4"],
+    "de_72":  ["8.0", "8.1", "8.2", "8.3", "8.4"],
+    "de_74":  ["8.0", "8.1", "8.2", "8.3", "8.4"]
+  }
+}

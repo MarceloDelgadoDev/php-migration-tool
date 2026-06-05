@@ -1,0 +1,18 @@
+# Project-specific config (contains client data — never commit)
+migration.config.json
+
+# Runtime artifacts generated per project
+reports/
+specs/
+
+# PHP dependencies
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
